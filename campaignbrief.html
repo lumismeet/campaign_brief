@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign Targeting & Traffic Details</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fb;
+      margin: 0;
+      padding: 40px;
+      color: #222;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      color: #1f2937;
+      font-size: 28px;
+    }
+
+    h2 {
+      margin-top: 35px;
+      margin-bottom: 18px;
+      color: #374151;
+      font-size: 22px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .checkbox-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      margin-top: 25px;
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #4338ca;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Campaign Targeting & Traffic Details</h1>
+
+    <form>
+
+      <!-- Media Types -->
+      <div class="form-group">
+        <label>Which media types are allowed?</label>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="media" value="Banner"> Banner</label>
+          <label><input type="checkbox" name="media" value="Video"> Video</label>
+          <label><input type="checkbox" name="media" value="Audio"> Audio</label>
+        </div>
+      </div>
+
+      <!-- Channels -->
+      <div class="form-group">
+        <label>Which channels are allowed?</label>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="channel" value="Web"> Web</label>
+          <label><input type="checkbox" name="channel" value="App"> App</label>
+          <label><input type="checkbox" name="channel" value="Mobile Web"> Mobile Web</label>
+        </div>
+      </div>
+
+      <!-- GEOs -->
+      <div class="form-group">
+        <label for="geo">Which GEOs should we target?</label>
+        <input type="text" id="geo" placeholder="e.g. USA, Canada, UK" />
+      </div>
+
+      <!-- Devices -->
+      <div class="form-group">
+        <label>Which devices are allowed?</label>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="device" value="iOS Phone"> Phone - iOS</label>
+          <label><input type="checkbox" name="device" value="Android Phone"> Phone - Android</label>
+          <label><input type="checkbox" name="device" value="Desktop"> Desktop</label>
+          <label><input type="checkbox" name="device" value="Tablet"> Tablet</label>
+          <label><input type="checkbox" name="device" value="Connected TV"> Connected TV</label>
+          <label><input type="checkbox" name="device" value="Set Top Box"> Set Top Box</label>
+        </div>
+      </div>
+
+      <!-- Additional Targeting -->
+      <div class="form-group">
+        <label for="targeting">
+          Are there any additional targeting requirements we should follow?
+        </label>
+
+        <textarea
+          id="targeting"
+          placeholder="Enter additional targeting requirements..."
+        ></textarea>
+      </div>
+
+      <!-- Allowlists / Blocklists -->
+      <div class="form-group">
+        <label for="lists">
+          Are there any allowlists or blocklists?
+        </label>
+
+        <textarea
+          id="lists"
+          placeholder="Enter allowlists or blocklists..."
+        ></textarea>
+      </div>
+
+      <!-- Conversion Section -->
+      <h2>Conversion Questions</h2>
+
+      <!-- Conversion Name -->
+      <div class="form-group">
+        <label for="conversion-name">What’s the conversion name?</label>
+        <input
+          type="text"
+          id="conversion-name"
+          placeholder="Enter conversion name"
+        />
+      </div>
+
+      <!-- Conversion Type -->
+      <div class="form-group">
+        <label for="conversion-type">What’s the conversion type?</label>
+
+        <select id="conversion-type">
+          <option value="">Select conversion type</option>
+          <option>Lead</option>
+          <option>Purchase</option>
+          <option>Install</option>
+          <option>Signup</option>
+          <option>App Event</option>
+        </select>
+      </div>
+
+      <!-- Max Conversions -->
+      <div class="form-group">
+        <label for="max-conversions">
+          Max conversions allowed per day?
+        </label>
+
+        <input
+          type="number"
+          id="max-conversions"
+          placeholder="Enter max conversions"
+        />
+      </div>
+
+      <!-- Goals -->
+      <div class="form-group">
+        <label for="goals">
+          How many goals are set for this campaign?
+        </label>
+
+        <input
+          type="number"
+          id="goals"
+          placeholder="Enter number of goals"
+        />
+      </div>
+
+      <button type="submit">Submit Campaign</button>
+
+    </form>
+  </div>
+
+</body>
+</html>
