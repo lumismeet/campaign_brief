@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Campaign Targeting & Traffic Details</title>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -93,6 +95,32 @@
 
     button:hover {
       background-color: #4338ca;
+    }
+
+    button:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .toast.success {
+      background-color: #d1fae5;
+      color: #065f46;
+      display: block;
+    }
+
+    .toast.error {
+      background-color: #fee2e2;
+      color: #991b1b;
+      display: block;
     }
   </style>
 </head>
@@ -222,10 +250,62 @@
         />
       </div>
 
-      <button type="submit">Submit Campaign</button>
+      <button type="submit" id="submit-btn">Submit Campaign</button>
+      <div id="toast" class="toast"></div>
 
     </form>
   </div>
+
+  <script>
+    const { createClient } = supabase;
+
+    const sb = createClient(
+      'https://mhncdcexiphxkxwrtcyg.supabase.co',
+      'sb_publishable_AaoBFWRz1P32Rsnd7tIX_w_wYrH4QCf'
+    );
+
+    document.querySelector('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn = document.getElementById('submit-btn');
+      const toast = document.getElementById('toast');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+      toast.className = 'toast';
+      toast.textContent = '';
+
+      const getChecked = (name) =>
+        [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+
+      const payload = {
+        media_types:            getChecked('media'),
+        channels:               getChecked('channel'),
+        geo:                    document.getElementById('geo').value.trim(),
+        devices:                getChecked('device'),
+        additional_targeting:   document.getElementById('targeting').value.trim(),
+        allowlists_blocklists:  document.getElementById('lists').value.trim(),
+        conversion_name:        document.getElementById('conversion-name').value.trim(),
+        conversion_type:        document.getElementById('conversion-type').value,
+        max_conversions_per_day: parseInt(document.getElementById('max-conversions').value) || null,
+        goals_count:            parseInt(document.getElementById('goals').value) || null,
+      };
+
+      const { data, error } = await sb.from('campaign_briefs').insert([payload]).select();
+
+      if (error) {
+        toast.textContent = 'Error: ' + error.message;
+        toast.className = 'toast error';
+      } else {
+        console.log('Campaign inserted successfully:', data);
+        toast.textContent = 'Campaign submitted successfully!';
+        toast.className = 'toast success';
+        e.target.reset();
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Submit Campaign';
+    });
+  </script>
 
 </body>
 </html>
