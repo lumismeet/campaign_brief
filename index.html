@@ -333,6 +333,25 @@
         </div>
       </div>
 
+      <!-- Tracking Provider -->
+      <div class="form-group">
+        <label>What tracking provider or setup will be used?</label>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="tracking-provider" value="GTM"> GTM / Google Tag Manager</label>
+          <label><input type="checkbox" name="tracking-provider" value="Appsflyer"> Appsflyer</label>
+          <label><input type="checkbox" name="tracking-provider" value="Other MMP"> Other MMP / external provider</label>
+          <label><input type="checkbox" name="tracking-provider" value="Direct S2S postback"> Direct S2S postback</label>
+        </div>
+
+        <input
+          type="text"
+          id="tracking-provider-name"
+          placeholder="Please specify the provider name / tracking platform if available"
+          style="margin-top: 10px;"
+        />
+      </div>
+
       <!-- Max Conversions -->
       <div class="form-group">
         <label for="max-conversions">
@@ -483,6 +502,8 @@
         conversion_name:        document.getElementById('conversion-name').value.trim(),
         conversion_type:        document.getElementById('conversion-type').value,
         integration_types:      getChecked('integration'),
+        tracking_providers:     getChecked('tracking-provider'),
+        tracking_provider_name: document.getElementById('tracking-provider-name').value.trim(),
         max_conversions_per_day: parseInt(document.getElementById('max-conversions').value) || null,
         goals_count:            parseInt(document.getElementById('goals').value) || null,
         target_urls:            [...document.querySelectorAll('input[name="target-url"]')]
