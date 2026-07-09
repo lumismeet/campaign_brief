@@ -440,6 +440,7 @@
         [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
 
       const creativePaths = [];
+      const creativeUrls = [];
       const files = [...fileInput.files];
 
       for (const file of files) {
@@ -456,6 +457,9 @@
           return;
         }
         creativePaths.push(path);
+        creativeUrls.push(
+          sb.storage.from(CREATIVES_BUCKET).getPublicUrl(path).data.publicUrl
+        );
       }
 
       const payload = {
@@ -474,6 +478,7 @@
                                   .filter(Boolean),
         creative_size:          document.getElementById('creative-size').value.trim(),
         creative_paths:         creativePaths,
+        creative_urls:          creativeUrls,
       };
 
       const { data, error } = await sb.from('campaign_briefs').insert([payload]).select();
