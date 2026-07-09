@@ -282,15 +282,27 @@
         ></textarea>
       </div>
 
-      <!-- Allowlists / Blocklists -->
+      <!-- Allowlist -->
       <div class="form-group">
-        <label for="lists">
-          Are there any allowlists or blocklists?
+        <label for="allowlist">
+          Are there any allowlists?
         </label>
 
         <textarea
-          id="lists"
-          placeholder="Enter allowlists or blocklists..."
+          id="allowlist"
+          placeholder="Enter allowlists..."
+        ></textarea>
+      </div>
+
+      <!-- Blocklist -->
+      <div class="form-group">
+        <label for="blocklist">
+          Are there any blocklists?
+        </label>
+
+        <textarea
+          id="blocklist"
+          placeholder="Enter blocklists..."
         ></textarea>
       </div>
 
@@ -309,17 +321,16 @@
 
       <!-- Conversion Type -->
       <div class="form-group">
-        <label for="conversion-type">What’s the conversion type?</label>
+        <label>What’s the conversion type?</label>
 
-        <select id="conversion-type">
-          <option value="">Select conversion type</option>
-          <option>Lead</option>
-          <option>Purchase</option>
-          <option>Install</option>
-          <option>Signup</option>
-          <option>App Event</option>
-          <option>FTD</option>
-        </select>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="conversion-type" value="Lead"> Lead</label>
+          <label><input type="checkbox" name="conversion-type" value="Purchase"> Purchase</label>
+          <label><input type="checkbox" name="conversion-type" value="Install"> Install</label>
+          <label><input type="checkbox" name="conversion-type" value="Signup"> Signup</label>
+          <label><input type="checkbox" name="conversion-type" value="App Event"> App Event</label>
+          <label><input type="checkbox" name="conversion-type" value="FTD"> FTD</label>
+        </div>
       </div>
 
       <!-- Integration Type -->
@@ -331,25 +342,6 @@
           <label><input type="checkbox" name="integration" value="Web S2S"> Web S2S</label>
           <label><input type="checkbox" name="integration" value="App S2S"> App S2S</label>
         </div>
-      </div>
-
-      <!-- Tracking Provider -->
-      <div class="form-group">
-        <label>What tracking provider or setup will be used?</label>
-
-        <div class="checkbox-group">
-          <label><input type="checkbox" name="tracking-provider" value="GTM"> GTM / Google Tag Manager</label>
-          <label><input type="checkbox" name="tracking-provider" value="Appsflyer"> Appsflyer</label>
-          <label><input type="checkbox" name="tracking-provider" value="Other MMP"> Other MMP / external provider</label>
-          <label><input type="checkbox" name="tracking-provider" value="Direct S2S postback"> Direct S2S postback</label>
-        </div>
-
-        <input
-          type="text"
-          id="tracking-provider-name"
-          placeholder="Please specify the provider name / tracking platform if available"
-          style="margin-top: 10px;"
-        />
       </div>
 
       <!-- Max Conversions -->
@@ -398,6 +390,8 @@
           placeholder="e.g. 300x250, 728x90, 1080x1920"
         />
       </div>
+
+
 
       <!-- Creatives Upload -->
       <div class="form-group">
@@ -498,12 +492,11 @@
         geo:                    document.getElementById('geo').value.trim(),
         devices:                getChecked('device'),
         additional_targeting:   document.getElementById('targeting').value.trim(),
-        allowlists_blocklists:  document.getElementById('lists').value.trim(),
+        allowlist:              document.getElementById('allowlist').value.trim(),
+        blocklist:              document.getElementById('blocklist').value.trim(),
         conversion_name:        document.getElementById('conversion-name').value.trim(),
-        conversion_type:        document.getElementById('conversion-type').value,
+        conversion_types:       getChecked('conversion-type'),
         integration_types:      getChecked('integration'),
-        tracking_providers:     getChecked('tracking-provider'),
-        tracking_provider_name: document.getElementById('tracking-provider-name').value.trim(),
         max_conversions_per_day: parseInt(document.getElementById('max-conversions').value) || null,
         goals_count:            parseInt(document.getElementById('goals').value) || null,
         target_urls:            [...document.querySelectorAll('input[name="target-url"]')]
