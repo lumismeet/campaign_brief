@@ -236,7 +236,7 @@
         <div class="checkbox-group">
           <label><input type="checkbox" name="media" value="Banner"> Banner</label>
           <label><input type="checkbox" name="media" value="Video"> Video</label>
-          <label><input type="checkbox" name="media" value="Audio"> Audio</label>
+          <label><input type="checkbox" name="media" value="Native"> Native</label>
         </div>
       </div>
 
@@ -321,6 +321,17 @@
           <option>App Event</option>
           <option>FTD</option>
         </select>
+      </div>
+
+      <!-- Integration Type -->
+      <div class="form-group">
+        <label>What's the integration type?</label>
+
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="integration" value="Web Client"> Web Client</label>
+          <label><input type="checkbox" name="integration" value="Web S2S"> Web S2S</label>
+          <label><input type="checkbox" name="integration" value="App S2S"> App S2S</label>
+        </div>
       </div>
 
       <!-- Max Conversions -->
@@ -472,6 +483,7 @@
         allowlists_blocklists:  document.getElementById('lists').value.trim(),
         conversion_name:        document.getElementById('conversion-name').value.trim(),
         conversion_type:        document.getElementById('conversion-type').value,
+        integration_types:      getChecked('integration'),
         max_conversions_per_day: parseInt(document.getElementById('max-conversions').value) || null,
         goals_count:            parseInt(document.getElementById('goals').value) || null,
         target_urls:            [...document.querySelectorAll('input[name="target-url"]')]
