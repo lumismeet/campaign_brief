@@ -102,6 +102,65 @@
       cursor: not-allowed;
     }
 
+    .upload-wrapper {
+      position: relative;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .upload-wrapper input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .upload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 22px;
+      background: #f9fafb;
+      border: 2px dashed #c7d2fe;
+      border-radius: 10px;
+      color: #4f46e5;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .upload-wrapper:hover .upload-btn {
+      background: #eef2ff;
+      border-color: #4f46e5;
+    }
+
+    .upload-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .file-list {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .file-list .file-item {
+      padding: 6px 10px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .toast {
       display: none;
       margin-top: 16px;
@@ -250,6 +309,33 @@
         />
       </div>
 
+      <!-- Creative Size -->
+      <div class="form-group">
+        <label for="creative-size">What size are the creatives?</label>
+        <input
+          type="text"
+          id="creative-size"
+          placeholder="e.g. 300x250, 728x90, 1080x1920"
+        />
+      </div>
+
+      <!-- Creatives Upload -->
+      <div class="form-group">
+        <label>Please add creatives (if available)</label>
+
+        <div class="upload-wrapper">
+          <div class="upload-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V4m0 0l-4 4m4-4l4 4"/>
+            </svg>
+            <span>Click to upload or drag files here</span>
+          </div>
+          <input type="file" id="creatives" multiple accept="image/*,video/*,audio/*" />
+        </div>
+
+        <div id="file-list" class="file-list"></div>
+      </div>
+
       <button type="submit" id="submit-btn">Submit Campaign</button>
       <div id="toast" class="toast"></div>
 
@@ -264,6 +350,21 @@
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1obmNkY2V4aXBoeGt4d3J0Y3lnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNjQ5OTUsImV4cCI6MjA5MzY0MDk5NX0.facvQsD9KUOhfTXtB-uOOgMH4rhNMp9SjHF3vifkLRU'
     );
 
+    const CREATIVES_BUCKET = 'creatives';
+
+    const fileInput = document.getElementById('creatives');
+    const fileList = document.getElementById('file-list');
+
+    fileInput.addEventListener('change', () => {
+      fileList.innerHTML = '';
+      [...fileInput.files].forEach(f => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `<span>${f.name}</span><span>${(f.size/1024).toFixed(1)} KB</span>`;
+        fileList.appendChild(item);
+      });
+    });
+
     document.querySelector('form').addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -277,6 +378,25 @@
       const getChecked = (name) =>
         [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
 
+      const creativePaths = [];
+      const files = [...fileInput.files];
+
+      for (const file of files) {
+        const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${file.name}`;
+        const { error: uploadErr } = await sb.storage
+          .from(CREATIVES_BUCKET)
+          .upload(path, file, { cacheControl: '3600', upsert: false });
+
+        if (uploadErr) {
+          toast.textContent = 'Upload error: ' + uploadErr.message;
+          toast.className = 'toast error';
+          btn.disabled = false;
+          btn.textContent = 'Submit Campaign';
+          return;
+        }
+        creativePaths.push(path);
+      }
+
       const payload = {
         media_types:            getChecked('media'),
         channels:               getChecked('channel'),
@@ -288,6 +408,8 @@
         conversion_type:        document.getElementById('conversion-type').value,
         max_conversions_per_day: parseInt(document.getElementById('max-conversions').value) || null,
         goals_count:            parseInt(document.getElementById('goals').value) || null,
+        creative_size:          document.getElementById('creative-size').value.trim(),
+        creative_paths:         creativePaths,
       };
 
       const { data, error } = await sb.from('campaign_briefs').insert([payload]).select();
@@ -300,6 +422,7 @@
         toast.textContent = 'Campaign submitted successfully!';
         toast.className = 'toast success';
         e.target.reset();
+        fileList.innerHTML = '';
       }
 
       btn.disabled = false;
