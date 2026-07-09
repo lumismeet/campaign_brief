@@ -161,6 +161,44 @@
       align-items: center;
     }
 
+    .url-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .url-row input {
+      flex: 1;
+    }
+
+    .remove-url-btn {
+      margin: 0;
+      padding: 0 14px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 18px;
+      line-height: 1;
+      border-radius: 8px;
+    }
+
+    .remove-url-btn:hover {
+      background: #fecaca;
+    }
+
+    .add-url-btn {
+      margin-top: 4px;
+      padding: 8px 14px;
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+    }
+
+    .add-url-btn:hover {
+      background: #e0e7ff;
+    }
+
     .toast {
       display: none;
       margin-top: 16px;
@@ -309,6 +347,17 @@
         />
       </div>
 
+      <!-- Target URLs -->
+      <div class="form-group">
+        <label>Target URL(s)</label>
+        <div id="target-urls">
+          <div class="url-row">
+            <input type="url" name="target-url" placeholder="https://example.com" />
+          </div>
+        </div>
+        <button type="button" id="add-url-btn" class="add-url-btn">+ Add another URL</button>
+      </div>
+
       <!-- Creative Size -->
       <div class="form-group">
         <label for="creative-size">What size are the creatives?</label>
@@ -354,6 +403,18 @@
 
     const fileInput = document.getElementById('creatives');
     const fileList = document.getElementById('file-list');
+
+    const urlsContainer = document.getElementById('target-urls');
+    document.getElementById('add-url-btn').addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.className = 'url-row';
+      row.innerHTML = `
+        <input type="url" name="target-url" placeholder="https://example.com" />
+        <button type="button" class="remove-url-btn" title="Remove">&times;</button>
+      `;
+      row.querySelector('.remove-url-btn').addEventListener('click', () => row.remove());
+      urlsContainer.appendChild(row);
+    });
 
     fileInput.addEventListener('change', () => {
       fileList.innerHTML = '';
@@ -408,6 +469,9 @@
         conversion_type:        document.getElementById('conversion-type').value,
         max_conversions_per_day: parseInt(document.getElementById('max-conversions').value) || null,
         goals_count:            parseInt(document.getElementById('goals').value) || null,
+        target_urls:            [...document.querySelectorAll('input[name="target-url"]')]
+                                  .map(el => el.value.trim())
+                                  .filter(Boolean),
         creative_size:          document.getElementById('creative-size').value.trim(),
         creative_paths:         creativePaths,
       };
