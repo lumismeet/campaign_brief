@@ -515,6 +515,17 @@
         toast.className = 'toast error';
       } else {
         console.log('Campaign inserted successfully:', data);
+
+        try {
+          const { error: notifyErr } = await sb.functions.invoke(
+            'adv-campaignbrief-formsubmission',
+            { body: payload }
+          );
+          if (notifyErr) console.error('Email notification failed:', notifyErr);
+        } catch (notifyEx) {
+          console.error('Email notification exception:', notifyEx);
+        }
+
         toast.textContent = 'Campaign submitted successfully!';
         toast.className = 'toast success';
         e.target.reset();
