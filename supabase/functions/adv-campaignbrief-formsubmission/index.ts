@@ -168,7 +168,7 @@ serve(async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "Luminarix Campaign Brief <onboarding@resend.dev>",
+        from: "Luminarix Campaign Brief <info@campaigns.tryautoquote.com>",
         to: RECIPIENTS,
         subject,
         html,
