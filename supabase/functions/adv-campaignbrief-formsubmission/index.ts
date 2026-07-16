@@ -12,6 +12,7 @@ const RECIPIENTS = [
   "sumeet@luminarix-media.com",
 ];
 
+
 const escapeHtml = (v: unknown) =>
   String(v ?? "")
     .replace(/&/g, "&amp;")

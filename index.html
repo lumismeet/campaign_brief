@@ -7,6 +7,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -220,6 +221,7 @@
       display: block;
     }
   </style>
+
 </head>
 <body>
 
@@ -474,7 +476,6 @@
         const { error: uploadErr } = await sb.storage
           .from(CREATIVES_BUCKET)
           .upload(path, file, { cacheControl: '3600', upsert: false });
-
         if (uploadErr) {
           toast.textContent = 'Upload error: ' + uploadErr.message;
           toast.className = 'toast error';
