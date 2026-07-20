@@ -84,6 +84,15 @@ const buildHtml = (payload: Record<string, any>) => `
             <td style="padding:32px 40px;">
 
               <h2 style="margin:0 0 14px;color:#1f2937;font-size:16px;border-bottom:2px solid #e5e7eb;padding-bottom:8px;">
+                Campaign Details
+              </h2>
+              <table cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:24px;">
+                ${row("Company Name", payload.company_name)}
+                ${row("Email Address", payload.email_address)}
+                ${row("Campaign Name", payload.campaign_name)}
+              </table>
+
+              <h2 style="margin:0 0 14px;color:#1f2937;font-size:16px;border-bottom:2px solid #e5e7eb;padding-bottom:8px;">
                 Targeting &amp; Traffic
               </h2>
               <table cellpadding="0" cellspacing="0" width="100%" style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:24px;">
@@ -159,7 +168,7 @@ serve(async (req) => {
     const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
     if (!RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
 
-    const subject = `New Campaign Brief Submitted${payload.conversion_name ? ` — ${payload.conversion_name}` : ""}`;
+    const subject = `New Campaign Brief Submitted${payload.campaign_name ? ` — ${payload.campaign_name}` : payload.conversion_name ? ` — ${payload.conversion_name}` : ""}`;
     const html = buildHtml(payload || {});
 
     const res = await fetch("https://api.resend.com/emails", {
